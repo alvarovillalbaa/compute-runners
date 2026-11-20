@@ -1,5 +1,9 @@
 # compute-runners
 
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Compute execution
+<!-- project-family:end -->
+
 Last updated: 2026-11-10
 
 Execute an explicit job on a chosen backend, independently of how it was scheduled.
