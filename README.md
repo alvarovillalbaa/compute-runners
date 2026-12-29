@@ -8,7 +8,22 @@ Last updated: 2026-11-10
 
 Execute an explicit job on a chosen backend, independently of how it was scheduled.
 
-**Status: planned.** This repository currently contains specifications and an implementation backlog. It has no executable engine or installable package.
+**Runner status: planned.** The root defines the execution contract and backlog. The packages below implement estimation and planning.
+
+## Compute packages and 2027 delivery
+
+This checkout contains two independent Python distributions. Run each command from this root. Both packages accept local fixtures and require Python 3.11+.
+
+| Path | Responsibility | Offline source check |
+| --- | --- | --- |
+| [compute-economics](packages/compute-economics/README.md) | Estimate GPU-hours and USD under explicit assumptions | `(cd packages/compute-economics && PYTHONPATH=src python3 -B -m unittest discover -s tests)` |
+| [compute-planner](packages/compute-planner/README.md) | Rank jobs or suggest providers from input values | `(cd packages/compute-planner && PYTHONPATH=src python3 -B -m unittest discover -s tests)` |
+
+For installation select `./packages/compute-economics` or `./packages/compute-planner` explicitly. The root has no distribution. The original source URLs inside imported package metadata identify the previous homes. Use this checkout and the package paths above for changes. Neither package depends on the other or submits jobs. The runner contract below still needs implementation.
+
+[2027 implementation plan](docs/roadmap/2027.md) · [Import revisions and original pull requests](docs/roadmap/imports.json)
+
+The import records preserve the main tree and the later documentation review tree. The latter is the proposed package snapshot. Compare its Git tree ID with `git rev-parse HEAD:packages/NAME` at the migration revision. History and old revision links remain in the original repository. Review any later changes there before retiring its write path.
 
 ## Independent use
 
@@ -18,11 +33,11 @@ Read [the component specification](docs/specs/README.md) and choose its first bo
 
 Local/cluster/provider execution adapters, lifecycle status, cancellation, logs, and execution receipts.
 
-Outside this component: Provider ranking, research priorities, model algorithms, endpoint serving policy, or evaluation engines.
+Outside the execution adapter: Provider ranking, research priorities, model algorithms, endpoint serving policy, or evaluation engines.
 
 ## Compose
 
-Use independently, or register a pinned version in [Lab](https://github.com/alvarovillalbaa/lab). A dependency on Lab is never required. Libraries connect through declared dependencies or explicit artifact/job interfaces.
+Use independently, or register a pinned version in [Lab](https://github.com/alvarovillalbaa/ai-lab). A dependency on Lab is never required. Libraries connect through declared dependencies or explicit artifact/job interfaces.
 
 [Specification and next work](docs/specs/README.md) · [Extraction provenance](docs/sources/lab-provenance.json)
 
