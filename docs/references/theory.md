@@ -41,7 +41,7 @@ independently of later receipts and trust its source. The request binds
 an executable path and the declared input digests. Execution still
 assumes those local paths remain stable after preflight. Use the attempt
 or dispatch ID to distinguish explicit runs of the same request.
-[Lab's separate preparation and replay](../../../lab/docs/results/2026/11-20/planned-dispatch.md)
+Lab's separate preparation and replay (local Lab record `docs/results/2026/11-20/planned-dispatch.md`)
 
 ## Unknown is an observation limit
 
@@ -69,7 +69,7 @@ outcome, it records `unresolved`. The directory fences a second submission,
 and no elapsed receipt or verified no-launch outcome is available. A digest
 mismatch caught during preflight leaves the slot unused and can support a
 verified no-launch outcome.
-[Worked journal example](../../../lab/docs/results/2026/11-21/detached-execution-claim-failure.md)
+Worked journal example (local Lab record `docs/results/2026/11-21/detached-execution-claim-failure.md`)
 
 ## Bounds need a mechanism and a clock
 
@@ -103,7 +103,7 @@ across reservations, available capacity is `6 - 0.25 - 4.5 = 1.25 s`.
 The signal denial leaves that calculation in force. Releasing the 4 s
 hold would require a verified elapsed receipt or proof that execution
 never started. The same execution claim also fences repeat dispatch.
-[Lab reservation verification](../../../lab/docs/results/2026/11-21/process-group-signal-denial.md)
+Lab reservation verification (local Lab record `docs/results/2026/11-21/process-group-signal-denial.md`)
 
 ## Why a supervisor stays alive
 
@@ -159,7 +159,7 @@ remaining 1.25 seconds cannot fit a new 3-second reservation. If the
 4-second attempt then supplies 0.08 seconds of verified elapsed use, its
 hold closes and availability becomes 5.17 seconds. Both a live settlement
 and replay of the journal check the same receipt before applying that change.
-[Lab settlement control](../../../lab/docs/results/2026/11-21/terminal-receipt-consistency.md)
+Lab settlement control (local Lab record `docs/results/2026/11-21/terminal-receipt-consistency.md`)
 
 ### Read the evidence for a log cap or deadline
 
@@ -178,7 +178,7 @@ bytes. For an attempt with a 250 ms deadline, a `timed_out` receipt must
 record at least 250,000,000 ns of elapsed time. Receipt-only replay can
 check log-count consistency. Detached inspection also has the request
 and the retained logs, so it can check the exact deadline and cap.
-[Local settlement and archive checks](../../../lab/docs/results/2026/11-25/runner-terminal-log-evidence.md)
+Local settlement and archive checks (local Lab record `docs/results/2026/11-25/runner-terminal-log-evidence.md`)
 
 ### Carry the request into cold replay
 
@@ -193,7 +193,7 @@ Lab's request-retaining settlement keeps the request and receipt
 together. If either check fails, replay cannot apply the settlement.
 In a live detached directory, inspection additionally checks the lengths
 and digests of the actual saved log files.
-[Journal walkthrough](../../../lab/docs/results/2026/11-25/request-bound-settlement.md)
+Journal walkthrough (local Lab record `docs/results/2026/11-25/request-bound-settlement.md`)
 
 ## Local checks
 
@@ -239,7 +239,7 @@ Two attempts of the same job share the request digest. They each have
 their own local attempt ID, which the execution claim binds to the dispatch.
 The second attempt's valid receipt fails recovery for the first. After
 the wrapper is recovered, the caller can verify the output and separately
-reconcile the stage. [Lab worked example](../../../lab/experiments/execution_owner_loss/README.md)
+reconcile the stage. Lab worked example (local Lab record `experiments/execution_owner_loss/README.md`)
 
 Host restart, remote supervision, and provider billing need their own
 observation methods.
@@ -265,4 +265,4 @@ must record observed bytes, absence, or an observation error for each
 requested path. For example, `missing` describes an attempted observation
 of a named output. An omitted row gives the reader no observation for that
 path. Artifact retention and later content verification belong to the caller.
-[Lab verification](../../../lab/docs/results/2026/11-21/detached-artifact-observations.md)
+Lab verification (local Lab record `docs/results/2026/11-21/detached-artifact-observations.md`)

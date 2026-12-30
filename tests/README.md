@@ -46,11 +46,11 @@ Lifecycle tests change a successful workload's exit code and separately
 exercise malformed flags, PID claims and launch errors. Both detached
 inspection and explicit recovery reject the altered receipt. Real
 workload failure and executable launch failure retain their measured use.
-[Lifecycle verification](../../lab/docs/results/2026/11-21/terminal-receipt-consistency.md)
+Lifecycle verification (local Lab record `docs/results/2026/11-21/terminal-receipt-consistency.md`)
 
 The permission controls inject denial at the owner's group-signal
 boundary. They check both the deadline and cleanup paths, lease closure
 before waiting, bounded observation, and eventual reaping of the same
 child. Lab reads the detached outcome and checks that its reservation
 stays pending. These controls run without host process-group privileges.
-[Signal-denial verification](../../lab/docs/results/2026/11-21/process-group-signal-denial.md)
+Signal-denial verification (local Lab record `docs/results/2026/11-21/process-group-signal-denial.md`)

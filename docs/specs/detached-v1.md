@@ -132,7 +132,7 @@ expected_outcome_sha256=...)` rechecks a retained record and its pins without
 the original directory. Use the live reader before accepting the record for
 persistence. The live check supplies the submission and marker evidence,
 and replay verifies the pinned outcome already accepted by the caller.
-[Lab reservation release and readmission](../../../lab/docs/results/2026/11-20/reservation-no-launch.md)
+Lab reservation release and readmission (local Lab record `docs/results/2026/11-20/reservation-no-launch.md`)
 
 ## Recover a retained receipt
 
