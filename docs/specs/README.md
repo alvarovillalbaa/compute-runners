@@ -1,8 +1,11 @@
 # compute-runners specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
-Status: planned. All runtime capabilities below remain planned.
+The [local v1 contract](local-v1.md) covers explicit POSIX execution.
+The [detached v1 contract](detached-v1.md) adds a separate execution owner
+and receipt readback after client loss. The [AWS Batch contract](aws-batch-v1.md)
+covers a caller-selected queue, job definition and budget reservation.
 
 ## Responsibility
 
@@ -10,13 +13,19 @@ Local/cluster/provider execution adapters, lifecycle status, cancellation, logs,
 
 ## First next work
 
-- [ ] Implement a local command runner with explicit working directory, inputs, outputs, and cancellation.
-- [ ] Define submit/status/cancel/logs capabilities with accurate unsupported states.
-- [ ] Add one backend only after its access, budget, and artifact retention are decided.
+- [x] Implement a local command runner with explicit working directory, inputs, outputs, and cancellation.
+- [x] Define submit, status, cancel, wait and bounded log observations.
+- [x] Keep local execution and receipt publication available after client loss.
+- [x] Observe owner loss through a live supervisor pipe and explicitly recover a pinned receipt when publication was interrupted.
+- [x] Add an adapter requiring explicit access, budget and retention decisions.
+- [ ] Verify a live job only with an authorized account, queue, allowance and retention policy.
 
 ## Interfaces and composition
 
-A future runner accepts an explicit command/workload, resources, working directory, input artifact references, and output destination. It reports identity, lifecycle state, logs, and output references. Planner recommendations are inputs, never automatic authorization to allocate resources. No wire format or backend capability is implemented yet.
+A caller supplies the execution request and a new attempt destination.
+The planner can supply an ordered candidate list. The caller selects a
+job and supplies its executable, bounds and artifact references before
+submission.
 
 [Inherited blueprint](blueprint.md) preserves the relevant original design sections. Provider claims, dates, estimates, and unimplemented features there are historical requirements, not new measurements.
 
