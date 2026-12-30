@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "imports": [
+    {
+      "source": "alvarovillalbaa/compute-economics",
+      "subdirectory": "packages/compute-economics",
+      "main": {
+        "commit": "7e2ddd1f2fe3f8373e904207432e0af5c8f8dcf5",
+        "tree": "cae93e247135a3b7f8d69cd652c902bc4576da32",
+        "files": 18
+      },
+      "review": {
+        "commit": "834c2bb076707ace02e39d6c0360a2b89dd249ac",
+        "tree": "ab0bc61bca90c784ce596c11d64592e1def32811",
+        "files": 22
+      },
+      "open_pr": "https://github.com/alvarovillalbaa/compute-economics/pull/1"
+    },
+    {
+      "source": "alvarovillalbaa/compute-planner",
+      "subdirectory": "packages/compute-planner",
+      "main": {
+        "commit": "bc091cdb7777d4b85c81657f189067ef59d36515",
+        "tree": "be3b30c33579a869c3a6cadcd404c0539fb79561",
+        "files": 20
+      },
+      "review": {
+        "commit": "04dc7dfb55588852e2f1a1f5a00107829b71391f",
+        "tree": "4b1bbfe9267b45cf88488f60d6b7dc84f04dc75d",
+        "files": 24
+      },
+      "open_pr": "https://github.com/alvarovillalbaa/compute-planner/pull/2"
+    }
+  ]
+}
