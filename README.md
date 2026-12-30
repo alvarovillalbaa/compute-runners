@@ -4,7 +4,7 @@
 > **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Compute execution
 <!-- project-family:end -->
 
-Last updated: 2026-11-10
+Last updated: 2026-12-30
 
 Execute an explicit job on a chosen backend, independently of how it was scheduled.
 
@@ -18,6 +18,8 @@ This checkout contains two independent Python distributions. Run each command fr
 | --- | --- | --- |
 | [compute-economics](packages/compute-economics/README.md) | Estimate GPU-hours and USD under explicit assumptions | `(cd packages/compute-economics && PYTHONPATH=src python3 -B -m unittest discover -s tests)` |
 | [compute-planner](packages/compute-planner/README.md) | Rank jobs or suggest providers from input values | `(cd packages/compute-planner && PYTHONPATH=src python3 -B -m unittest discover -s tests)` |
+
+Run `python3 -I -S -B -m unittest discover -s tests -v` here to check each source root separately, then replay an estimate through three scheduling policies. See the [migration checks](docs/roadmap/2027.md#c01-migration-and-acceptance) for the separate installation and cutover steps.
 
 For installation select `./packages/compute-economics` or `./packages/compute-planner` explicitly. The root has no distribution. The original source URLs inside imported package metadata identify the previous homes. Use this checkout and the package paths above for changes. Neither package depends on the other or submits jobs. The runner contract below still needs implementation.
 
